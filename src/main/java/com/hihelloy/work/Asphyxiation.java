@@ -99,8 +99,10 @@ public class Asphyxiation extends AirAbility implements AddonAbility {
         for (Entity entity : GeneralMethods.getEntitiesAroundPoint(this.location, this.radius)) {
             if (entity != this.player) {
                 DamageHandler.damageEntity(entity, this.damage, this);
-                if (entity instanceof Player p) {
-                    p.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, (int) duration, 2));
+                boolean HasAddedPotionEffect = false;
+                if (entity instanceof Player p && !HasAddedPotionEffect) {
+                    p.addPotionEffect(new PotionEffect(PotionEffectType.BLINDNESS, 5 * 20, 2));
+                    HasAddedPotionEffect = true;
                 }
                 if (!isFolia()) {
                     entity.teleport(this.location);
